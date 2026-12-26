@@ -8,6 +8,12 @@ Rebuild a pasture in Songs of Syx while keeping the herd on the map. Animals wal
 
 Version 0.2.2 targets Songs of Syx 0.71.96 and requires [Polyphon 0.4.0](https://steamcommunity.com/sharedfiles/filedetails/?id=3777203913). Back up your save before editing a pasture. Leave a route open for the herd and keep the mod enabled until construction is complete and all animals have arrived.
 
+## Performance
+
+The mod calculates a shared path for the entire herd when you confirm reconstruction. Each animal then calculates its own short path once it reaches the new pasture to spread out naturally.
+
+Unless a route becomes blocked, no continuous pathfinding is required. Animals follow the base game's usual wandering and grazing behavior, so the overall performance impact should be negligible.
+
 ## Building
 
 Use JDK 21 and PowerShell. Set JAVA_HOME to your JDK directory or pass -Jdk. Supply the two JAR files from your own installations.

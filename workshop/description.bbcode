@@ -22,9 +22,9 @@ You can save during construction and while the animals are moving.
 [b]Disabling the mod during reconstruction can break your save.[/b] Wait until all pasture construction is complete and every herd has arrived. It should then be safe to disable the mod.
 
 [h2]Performance[/h2]
-When you confirm a plan, the mod calculates routes for the whole herd in one pass. Once inside, animals can pick individual spots to spread out. The mod can recalculate routes if a path gets blocked or construction finishes while animals are still on the way.
+The mod calculates a shared path for the entire herd when you confirm reconstruction. Each animal then calculates its own short path once it reaches the new pasture to spread out naturally.
 
-The base game takes over again as each animal settles into the finished pasture. Outside reconstruction and relocation, the impact on performance should be negligible.
+Unless a route becomes blocked, no continuous pathfinding is required. Animals follow the base game's usual wandering and grazing behavior, so the overall performance impact should be negligible.
 
 [h2]Requirements[/h2]
 Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3777203913]Polyphon[/url] 0.4.0. Tested on Songs of Syx v0.71.96. This is a Java code mod. Back up your save before enabling it.
