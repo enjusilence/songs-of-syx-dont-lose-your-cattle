@@ -1,0 +1,14 @@
+.tools/
+build/
+dist/
+profile/
+*.jar
+*.zip
+*.save
+*.log
+test-path.txt
+fixture.txt
+.idea/
+.vscode/
+*.iml
+local.properties

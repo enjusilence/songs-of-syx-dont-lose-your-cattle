@@ -1,0 +1,7 @@
+VERSION: "0.2.2",
+NAME: "Don't Lose Your Cattle",
+DESC: "Preserves domesticated herds during pasture reconstruction. Requires Polyphon 0.4.0.",
+AUTHOR: "EnjuSilence",
+INFO: "For V71.96. Keep enabled when loading saves containing unfinished reconstruction.",
+GAME_VERSION_MAJOR: 71,
+GAME_VERSION_MINOR: 96,
