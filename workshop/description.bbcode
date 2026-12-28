@@ -1,30 +1,35 @@
-[h1]Don't Lose Your Cattle[/h1]
-Move the fence. Keep the herd.
-
-Use the usual reconstruction tool to reshape a pasture. Your animals stay on the map while the builders work.
+Rebuild your pastures and farms without losing progress.
 
 [img]https://raw.githubusercontent.com/enjusilence/songs-of-syx-dont-lose-your-cattle/master/workshop/media/Globdien-migration.gif[/img]
 
-Support for gardens and farms is coming soon.
+[h1]Don't Lose Your Cattle[/h1]
+Move the fence. Keep the herd.
 
-[h2]Before you rebuild[/h2]
-[list]
-[*]The finished pasture needs enough room for your herd. Animals also need a path to at least one cleared, walkable tile inside.
-[*]If the plan leaves animals without space or a route, you'll see a warning before you confirm. Those animals become Livestock if you proceed.
-[*]Keep the route open during construction. Wait for the herd to arrive before editing the finished pasture again.
-[/list]
+Your animals stay on the map while the builders work.
 
-[h2]Saving your game[/h2]
-[b]Always save before editing a pasture.[/b] Repeatedly undoing changes can sometimes remove the entire building. This can happen to any building in the base game. If it happens to a pasture, the whole herd turns into Livestock.
-
-You can save during construction and while the animals are moving.
-
-[b]Disabling the mod during reconstruction can break your save.[/b] Wait until all pasture construction is complete and every herd has arrived. It should then be safe to disable the mod.
+[img]https://raw.githubusercontent.com/enjusilence/songs-of-syx-dont-lose-your-cattle/master/workshop/media/cattle.png[/img]
 
 [h2]Performance[/h2]
 The mod calculates a shared path for the entire herd when you confirm reconstruction. Each animal then calculates its own short path once it reaches the new pasture to spread out naturally.
 
 Unless a route becomes blocked, no continuous pathfinding is required. Animals follow the base game's usual wandering and grazing behavior, so the overall performance impact should be negligible.
+
+[h1]Don't Lose Your Crops[/h1]
+Expand a field without starting the season over.
+
+[img]https://raw.githubusercontent.com/enjusilence/songs-of-syx-dont-lose-your-cattle/master/workshop/media/crops.png[/img]
+
+Orchard support is coming soon.
+
+[h2]Performance[/h2]
+The mod saves the farm’s state and uses the game’s existing daily updates. It doesn’t run a separate farming simulation during construction.
+
+[h2]Saving your game[/h2]
+[b]Save before editing a pasture or farm.[/b] Repeatedly undoing changes can sometimes remove an entire building in the base game. If that happens, you lose the crops or the herd turns into Livestock.
+
+You can save during construction and while animals are moving.
+
+[b]Disabling the mod during reconstruction can break your save.[/b] Wait until all pastures and farms are finished and every herd has arrived before disabling it.
 
 [h2]Requirements[/h2]
 Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3777203913]Polyphon[/url] 0.4.0. Tested on Songs of Syx v0.71.96. This is a Java code mod. Back up your save before enabling it.

@@ -17,6 +17,9 @@ public final class ReconstructMixin {
  @Redirect(method="init",params={RoomInstanceImp.class},target="settlement/room/main/Room$RoomInstanceImp.makeState(IIZ)Lsettlement/room/main/util/RoomState;")
  public RoomState capture(Object room,int x,int y,boolean repair){
   if(!repair&&room instanceof PastureInstance p)return HerdRegistry.begin(p,p.makeState(x,y,repair));
-  return ((RoomInstanceImp)room).makeState(x,y,repair);
+  RoomState state=((RoomInstanceImp)room).makeState(x,y,repair);
+  if(!repair && room instanceof settlement.room.main.RoomInstance f && f.blueprintI() instanceof settlement.room.food.farm.ROOM_FARM)
+   return pasturedev.live.FarmState.capture(f,state);
+  return state;
  }
 }

@@ -12,19 +12,23 @@ import settlement.room.food.pasture.PastureInstance;
 public final class HerdSaveScript implements SCRIPT {
  private static Instance current;
  public CharSequence name(){return "Don't Lose Your Cattle";}
- public CharSequence desc(){return "Preserve livestock during reconstruction.";}
+ public CharSequence desc(){return "Preserve herds and crops during reconstruction.";}
  public boolean forceInit(){return true;}
- public SCRIPT_INSTANCE createInstance(){current=new Instance();HerdRegistry.use(current.state);return current;}
+ public SCRIPT_INSTANCE createInstance(){FarmUpdates.clear();current=new Instance();HerdRegistry.use(current.state);return current;}
  public static String planningBlueprint(){if(current==null)return null;if(current.pendingPlannerBlueprint!=null&&!current.pendingPlannerBlueprint.isEmpty())return current.pendingPlannerBlueprint;if(current.pending!=null)for(SavedHerd h:current.pending)if(h.herd().phase==Herd.Phase.PLANNING)return h.herd().blueprint;return null;}
  public static void bindAfterLoad(){if(current!=null)current.bind();}
  static record SavedMember(int id,int species,int age,boolean cub){}
  static record SavedHerd(Herd herd,List<SavedMember> members){}
  static final class Instance implements SCRIPT_INSTANCE {
   final HerdRegistry.Session state=new HerdRegistry.Session();
+  int[] farmAnchors=new int[0];
   List<SavedHerd> pending;String pendingPlannerBlueprint;
   public void update(double dt){}
   public void save(FilePutter f){
-   f.i(2);var bp=SETT.ROOMS().placement.placer.blueprint();f.chars(bp instanceof settlement.room.food.pasture.ROOM_PASTURE?bp.key:"");f.l(state.nextToken);f.i(state.herds.size());
+   int[] farms=FarmUpdates.anchors();
+   f.i(farms.length==0?2:3);
+   if(farms.length>0){f.i(farms.length);for(int tile:farms)f.i(tile);}
+   var bp=SETT.ROOMS().placement.placer.blueprint();f.chars(bp instanceof settlement.room.food.pasture.ROOM_PASTURE?bp.key:"");f.l(state.nextToken);f.i(state.herds.size());
    for(Herd h:state.herds.values()){
     f.l(h.token);f.chars(h.blueprint);f.i(h.originX);f.i(h.originY);f.i(h.phase.ordinal());
     f.i(h.targetX);f.i(h.targetY);
@@ -33,7 +37,11 @@ public final class HerdSaveScript implements SCRIPT {
    }
   }
   public void load(FileGetter f)throws IOException{
-   int version=f.i();if(version!=1&&version!=2)throw new IOException("Unknown pasture registry version");pendingPlannerBlueprint=version>=2?f.chars():null;
+   int version=f.i();if(version<1||version>3)throw new IOException("Unknown pasture registry version");if(version==3){
+    farmAnchors=new int[bounded(f.i(),SETT.TAREA)];
+    for(int i=0;i<farmAnchors.length;i++)farmAnchors[i]=bounded(f.i(),SETT.TAREA-1);
+   }
+   pendingPlannerBlueprint=version>=2?f.chars():null;
    state.nextToken=f.l();int count=bounded(f.i(),SETT.TAREA);
    pending=new ArrayList<>(count);
    for(int i=0;i<count;i++){
@@ -48,6 +56,7 @@ public final class HerdSaveScript implements SCRIPT {
   }
   void bind(){
    if(pending==null)return;
+   FarmUpdates.bind(farmAnchors);
    Set<Long> tokens=new HashSet<>();Set<Integer> ids=new HashSet<>();
    Map<Long,PastureInstance> finished=new HashMap<>();
    // Validate all identities and room markers before mutating entities or emitting resources.

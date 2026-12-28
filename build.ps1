@@ -15,10 +15,12 @@ $sources = @(Get-ChildItem "$PSScriptRoot/src" -Recurse -Filter *.java | ForEach
 if ($LASTEXITCODE) { throw 'Compilation failed' }
 Copy-Item "$PSScriptRoot/src/META-INF/polyphon.json" "$classes/META-INF"
 $testCP = $classes + [IO.Path]::PathSeparator + $cp
-& "$Jdk/bin/javac" --release 21 -encoding UTF-8 -cp $testCP -d "$work/tests" "$PSScriptRoot/tests/pasturedev/live/PolicyTest.java"
+& "$Jdk/bin/javac" --release 21 -encoding UTF-8 -cp $testCP -d "$work/tests" "$PSScriptRoot/tests/pasturedev/live/PolicyTest.java" "$PSScriptRoot/tests/pasturedev/live/FarmSeasonTest.java"
 if ($LASTEXITCODE) { throw 'Test compilation failed' }
 & "$Jdk/bin/java" -cp ("$work/tests" + [IO.Path]::PathSeparator + $testCP) pasturedev.live.PolicyTest
 if ($LASTEXITCODE) { throw 'Policy tests failed' }
+& "$Jdk/bin/java" -ea -cp ("$work/tests" + [IO.Path]::PathSeparator + $testCP) pasturedev.live.FarmSeasonTest
+if ($LASTEXITCODE) { throw 'Farm tests failed' }
 & "$Jdk/bin/jar" cf "$output/V71/script/PastureReconstruction.jar" -C $classes .
 if ($LASTEXITCODE) { throw 'Packaging failed' }
 Copy-Item "$PSScriptRoot/mod/_Info.txt" $output -Force

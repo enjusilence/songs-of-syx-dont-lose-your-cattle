@@ -8,11 +8,15 @@ public final class BuildWarningMixin {
  public CharSequence warning(Object self){
   RoomPlacer p=(RoomPlacer)self;
   CharSequence original=p.createWarning();String vanilla=original==null?null:original.toString();
+  String harvest=PlanMixin.harvestWarning(p);
+  if(harvest!=null)return combine(p,vanilla,harvest);
   var state=PlanMixin.live(p);if(state==null)return vanilla;
   var h=HerdRegistry.get(state.token);if(h==null)return vanilla;
   var result=PlanBridge.evaluate(PlanBridge.snapshot(p,h),h);
   int loss=result.toLivestock().length;state.previewLoss=loss;if(loss==0)return vanilla;
-  String warning=lossText(h,result);
+  return combine(p,vanilla,lossText(h,result));
+ }
+ private static String combine(RoomPlacer p,String vanilla,String warning){
   if(vanilla!=null)return vanilla+"\n\n"+warning;
   if(p.blueprint().constructor().mustBeIndoors()&&p.cost().support()>0)warning+="\n\nThe roof lacks support; maintenance costs may increase.";
   return warning;
